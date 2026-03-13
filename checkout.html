@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SYNTH.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">SYNTH.</a>
+            <nav class="nav-links">
+                <a href="index.html" data-page="home">Home</a>
+                <a href="products.html" data-page="products">Products</a>
+                <a href="admin.html" data-page="admin">Admin</a>
+            </nav>
+            <div class="nav-right">
+                <a href="cart.html" class="cart-btn" aria-label="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="container">
+            <h1
+                style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;letter-spacing:-1px;margin-bottom:36px">
+                Checkout</h1>
+
+            <!-- Checkout Form + Summary -->
+            <div class="cart-layout" id="checkout-layout">
+                <!-- Shipping Form -->
+                <div class="form-card">
+                    <h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:24px">
+                        Shipping Details</h3>
+                    <form id="checkout-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="first-name">First Name *</label>
+                                <input type="text" id="first-name" required placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name *</label>
+                                <input type="text" id="last-name" required placeholder="Doe">
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" required placeholder="123 Main Street">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" required placeholder="New York">
+                            </div>
+                            <div class="form-group">
+                                <label for="zipcode">ZIP Code *</label>
+                                <input type="text" id="zipcode" required placeholder="10001">
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="country">Country</label>
+                                <select id="country">
+                                    <option value="US">United States</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                    <option value="DE">Germany</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:28px 0 18px">
+                            Payment Method</h3>
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+                            <label
+                                style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--accent);border-radius:10px;cursor:pointer;background:var(--accent-light)">
+                                <input type="radio" name="payment" value="cod" checked
+                                    style="accent-color:var(--accent)"> Cash on Delivery
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer"
+                                style="opacity:0.5">
+                                <input type="radio" name="payment" value="card" disabled
+                                    style="accent-color:var(--accent)"> Credit / Debit Card (coming soon)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" id="place-order-btn" style="width:100%">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
+                                stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items"></div>
+                    <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+                    <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">$0.00</span></div>
+                    <div class="summary-row"><span>Shipping</span><span style="color:var(--success)">Free</span></div>
+                    <div class="summary-row total"><span>Total</span><span id="co-total">$0.00</span></div>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="empty-state" id="success-screen" style="display:none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" fill="none" stroke="var(--success)"
+                    stroke-width="1.5" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <h3 style="color:var(--success)">Order Placed!</h3>
+                <p>Your order has been received and saved to our database.</p>
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:8px">Order ID: <strong
+                        id="order-id"></strong></p>
+                <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+                    <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+                    <a href="index.html" class="btn btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="logo">SYNTH.</div>
+                    <p>Premium tech, curated for the future.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4><a href="index.html">Home</a><a href="products.html">Products</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4><a href="#">Returns</a><a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SYNTH Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/checkout.js"></script>
+</body>
+
+</html>

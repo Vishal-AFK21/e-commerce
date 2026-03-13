@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | SYNTH.</title>
+    <meta name="description" content="Browse all premium tech products at SYNTH.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">SYNTH.</a>
+            <nav class="nav-links">
+                <a href="index.html" data-page="home">Home</a>
+                <a href="products.html" data-page="products" class="active">Products</a>
+                <a href="admin.html" data-page="admin">Admin</a>
+            </nav>
+            <div class="nav-right">
+                <a href="cart.html" class="cart-btn" aria-label="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="container">
+            <div class="section-header" style="text-align:left">
+                <h1
+                    style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px">
+                    All <span class="highlight">Products</span></h1>
+                <p id="product-count" style="color:var(--text-secondary)">Loading…</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" id="search-input" placeholder="Search products…" autocomplete="off">
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-row" id="category-row">
+                <button class="cat-pill active" data-cat="all">All</button>
+            </div>
+
+            <!-- Grid -->
+            <div class="product-grid" id="product-grid"></div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display:none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="none" stroke="currentColor"
+                    stroke-width="1.5" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter.</p>
+                <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="logo">SYNTH.</div>
+                    <p>Premium tech, curated for the future.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4><a href="index.html">Home</a><a href="products.html">Products</a><a
+                        href="cart.html">Cart</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SYNTH Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/products.js"></script>
+</body>
+
+</html>
